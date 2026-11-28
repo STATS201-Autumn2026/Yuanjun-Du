@@ -8,7 +8,7 @@
         <mxCell id="q" value="&lt;b&gt;Question&lt;/b&gt;&lt;br&gt;Does an extra score improve&lt;br&gt;a software purchase?" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF3F2;strokeColor=#8FAAAA;fontColor=#142E39;fontSize=17;" vertex="1" parent="1">
           <mxGeometry x="22" y="20" width="355" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="u" value="&lt;b&gt;Data and unit&lt;/b&gt;&lt;br&gt;One configuration per task.&lt;br&gt;Check paired trial identifiers." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF3F2;strokeColor=#8FAAAA;fontColor=#142E39;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="u" value="&lt;b&gt;Data and unit&lt;/b&gt;&lt;br&gt;One configuration per task.&lt;br&gt;Assume equal accepted output." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF3F2;strokeColor=#8FAAAA;fontColor=#142E39;fontSize=17;" vertex="1" parent="1">
           <mxGeometry x="447" y="20" width="355" height="105" as="geometry" />
         </mxCell>
         <mxCell id="x" value="&lt;b&gt;Measurement&lt;/b&gt;&lt;br&gt;Before: capacity, pilot, plan score.&lt;br&gt;Later: time and human help." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF3F2;strokeColor=#8FAAAA;fontColor=#142E39;fontSize=17;" vertex="1" parent="1">
