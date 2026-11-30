@@ -25,6 +25,12 @@ Expect 43/100 and 81/100 successful grasps for the two selected hardware pipelin
 
 The script verifies the two pilot input hashes, the PAC Bench reference-table hash and both UMD files. For offline reruns supply the original files using `--categories` and `--pairs`, `--psv` and `--tree`, or `--paper` and `--archive-prefix` respectively. Run `python3 check_evidence.py --help` for details.
 
+## Appendix A project method map
+
+![Appendix A method map: question, data and unit, measurement, method, evaluation, and evidence and revision](research-design.png)
+
+Follow one controller setup on one task from the purchase question to the evidence that sends the design back for revision. Editable source: [research-design.drawio](research-design.drawio).
+
 ## Sources and diagram
 
 - [Fixed course dataset, data card and expected measurements](https://huggingface.co/datasets/DKU-STATS201-Autumn2026/yuanjun-du-robot-metrics-pilot/tree/7603a5b8bc6e99d2eca3438f7ed47c0eedda01c0). The repository's `senior-work-pilot/audit.py` prepares the original PS1 category table.
