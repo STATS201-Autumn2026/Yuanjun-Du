@@ -1,0 +1,10 @@
+Tape handover | Set 1 | Object delivery and logged human control
+Decision rule recorded before this delivery review, 3 December 2026.
+
+Include all ten saved episodes in recording set 1. Use set and zero-based episode number to join video observations and control intervals. The same reviewer previously saw these episodes while reviewing human contact; this retrospective review is neither blinded nor independent.
+
+Measure the object-delivery part of the published task. Look for the first gripper holding the tape off the table, the other gripper visibly carrying it after the exchange, and that receiving gripper placing and releasing it on the table. At the end, verify that the tape remains on the table free of both grippers in two clear frames at least 30 frames (one second) apart. An earlier mistake is allowed if a later sequence meets all criteria. A roll accidentally dropped from a height does not count as a controlled placement. The source also requests both arms return to their starting pose. This measure does not grade that separate requirement or certify buyer acceptance.
+
+Record observed delivery when all criteria are visible. Mark a visible miss when the sequence ends in a clear failure such as a drop without recovery or the robot still holding the tape. Use unresolved when a required step is obscured, the recording ends too early, or a drop and a controlled release cannot be distinguished. Preserve supporting episode-relative frame numbers and all unresolved rows.
+
+Screen the head camera at half-second intervals, then inspect additional frames where transfer, release or the final state needs clarification. Report the published autonomous-completion flag separately from visual object delivery. Sum the half-open takeover intervals in interventions.csv at 30 frames per second. Time spent touching the object directly, total active human time and incremental cash expense remain separate fields.

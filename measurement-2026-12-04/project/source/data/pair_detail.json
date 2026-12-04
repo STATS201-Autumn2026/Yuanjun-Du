@@ -1,0 +1,186 @@
+{
+  "contrasts": {
+    "bit into empty hole": {
+      "groot/molmoact2": [
+        "tie",
+        "partial",
+        "tie"
+      ],
+      "groot/pi05": [
+        "tie",
+        "tie",
+        "tie"
+      ],
+      "molmoact2/pi05": [
+        "partial",
+        "tie",
+        "tie"
+      ]
+    },
+    "kettle open": {
+      "groot/molmoact2": [
+        "tie",
+        "tie",
+        "tie"
+      ],
+      "groot/pi05": [
+        "partial",
+        "tie",
+        "tie"
+      ],
+      "molmoact2/pi05": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    },
+    "kettle start": {
+      "groot/molmoact2": [
+        "tie",
+        "tie",
+        "tie"
+      ],
+      "groot/pi05": [
+        "tie",
+        "tie",
+        "partial"
+      ],
+      "molmoact2/pi05": [
+        "partial",
+        "tie",
+        "tie"
+      ]
+    },
+    "pen into glass": {
+      "groot/molmoact2": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "groot/pi05": [
+        "partial",
+        "tie",
+        "partial"
+      ],
+      "molmoact2/pi05": [
+        "full",
+        "tie",
+        "tie"
+      ]
+    },
+    "pick bit": {
+      "groot/molmoact2": [
+        "tie",
+        "tie",
+        "full"
+      ],
+      "groot/pi05": [
+        "partial",
+        "tie",
+        "partial"
+      ],
+      "molmoact2/pi05": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    },
+    "pick highlighter": {
+      "groot/molmoact2": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "groot/pi05": [
+        "partial",
+        "tie",
+        "partial"
+      ],
+      "molmoact2/pi05": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    },
+    "pick highlighter cap": {
+      "groot/molmoact2": [
+        "partial",
+        "full",
+        "partial"
+      ],
+      "groot/pi05": [
+        "partial",
+        "tie",
+        "partial"
+      ],
+      "molmoact2/pi05": [
+        "partial",
+        "tie",
+        "tie"
+      ]
+    },
+    "pick paper ball": {
+      "groot/molmoact2": [
+        "partial",
+        "full",
+        "partial"
+      ],
+      "groot/pi05": [
+        "partial",
+        "full",
+        "full"
+      ],
+      "molmoact2/pi05": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    },
+    "pick pen": {
+      "groot/molmoact2": [
+        "partial",
+        "tie",
+        "full"
+      ],
+      "groot/pi05": [
+        "partial",
+        "tie",
+        "partial"
+      ],
+      "molmoact2/pi05": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    },
+    "write S with pen": {
+      "groot/molmoact2": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "groot/pi05": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "molmoact2/pi05": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    }
+  },
+  "stops": {
+    "operator": {
+      "full": 6,
+      "partial": 30,
+      "zero": 82
+    },
+    "time limit": {
+      "full": 1,
+      "partial": 33,
+      "zero": 28
+    }
+  }
+}
