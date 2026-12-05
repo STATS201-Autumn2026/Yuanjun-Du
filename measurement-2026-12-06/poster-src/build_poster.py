@@ -167,7 +167,7 @@ def qr(url):
 
 TAG = "measurement-2026-12-06"; GH = "https://github.com/STATS201-Autumn2026/Yuanjun-Du"
 HF = "https://huggingface.co/datasets/DKU-STATS201-Autumn2026/yuanjun-du-robot-metrics-pilot"
-U1 = f"{GH}/blob/{TAG}/{TAG}/01_Progress_Report.pdf"; U2 = f"{GH}/tree/{TAG}-poster-v27/{TAG}"; U3 = f"{HF}/tree/4c1ef820c736ca9e9836a0458002deef1a17a46e/measurement-2026-12-04"
+U1 = f"{GH}/blob/{TAG}/{TAG}/01_Progress_Report.pdf"; U2 = f"{GH}/tree/main/{TAG}"; U3 = f"{HF}/tree/4c1ef820c736ca9e9836a0458002deef1a17a46e/measurement-2026-12-04"
 
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")).read()
 rep = {
