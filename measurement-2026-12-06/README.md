@@ -26,4 +26,4 @@ Yuanjun Du · STATS 201, Duke Kunshan University · Measurement study, 6 Decembe
 
 Previous release: [measurement-2026-12-04](../measurement-2026-12-04/README.md).
 
-Note: after the `measurement-2026-12-06` tag, the poster on the main branch received two cosmetic fixes (white statistic cards; the pledge name and date kept on one line). Content, numbers and links are unchanged.
+Note: after the `measurement-2026-12-06` tag, the poster on the main branch received cosmetic fixes: the three statistics now read as one centered equation band, and the pledge name and date stay on one line. Content, numbers and links are unchanged.
