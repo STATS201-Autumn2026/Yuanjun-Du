@@ -25,3 +25,5 @@ Yuanjun Du · STATS 201, Duke Kunshan University · Measurement study, 6 Decembe
 - [Episode-level handover measurements](supplemental/README.md)
 
 Previous release: [measurement-2026-12-04](../measurement-2026-12-04/README.md).
+
+Note: after the `measurement-2026-12-06` tag, the poster on the main branch received two cosmetic fixes (white statistic cards; the pledge name and date kept on one line). Content, numbers and links are unchanged.
