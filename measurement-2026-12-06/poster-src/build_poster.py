@@ -1,4 +1,4 @@
-"""v4 A0 poster. Usage: python build_v4.py <data_dir> <frames_dir> <out.html>"""
+"""A0 course poster. Usage: python build_poster.py <data_dir> <frames_dir> <out.html>"""
 import base64, csv, json, os, sys
 
 DATA, FRAMES, OUT = sys.argv[1:4]
@@ -167,7 +167,7 @@ def qr(url):
 
 TAG = "measurement-2026-12-06"; GH = "https://github.com/STATS201-Autumn2026/Yuanjun-Du"
 HF = "https://huggingface.co/datasets/DKU-STATS201-Autumn2026/yuanjun-du-robot-metrics-pilot"
-U1 = f"{GH}/blob/{TAG}/{TAG}/01_Progress_Report.pdf"; U2 = f"{GH}/tree/{TAG}/{TAG}"; U3 = f"{HF}/tree/4c1ef820c736ca9e9836a0458002deef1a17a46e/measurement-2026-12-04"
+U1 = f"{GH}/blob/{TAG}/{TAG}/01_Progress_Report.pdf"; U2 = f"{GH}/tree/{TAG}-poster-v27/{TAG}"; U3 = f"{HF}/tree/4c1ef820c736ca9e9836a0458002deef1a17a46e/measurement-2026-12-04"
 
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")).read()
 rep = {
@@ -178,6 +178,7 @@ rep = {
               + photo("e0-f949.jpg", RED, 0, "roll on the table") + photo("e5-f1202.jpg", TEAL, 5, "roll on the table"),
     "{{SECS}}": f"{secs:.2f}", "{{LO}}": f"{secs/7:.2f}", "{{HI}}": f"{secs/3:.2f}",
     "{{DATT}}": f"{d_att:.1f}", "{{AATT}}": f"{a_att:.1f}", "{{DPK}}": f"{d_pk:.1f}", "{{APK}}": f"{a_pk:.1f}",
+    "{{MAP}}": f"{GH}/blob/{TAG}/{TAG}/04_Method_Map.drawio",
     "{{QR1}}": qr(U1), "{{QR2}}": qr(U2), "{{QR3}}": qr(U3), "{{U1}}": U1, "{{U2}}": U2, "{{U3}}": U3,
 }
 for k, v in rep.items(): tpl = tpl.replace(k, v)

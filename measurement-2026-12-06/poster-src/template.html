@@ -29,7 +29,7 @@ h1 { font-weight: 800; font-size: 86pt; line-height: 1.02; color: var(--ink); le
 .ack h3 { font-size: 32pt; }
 .ack2 { display: grid; grid-template-columns: 1.55fr 1fr; column-gap: 14mm; }
 .ack2 > div + div { border-left: .5mm solid var(--rule); padding-left: 10mm; }
-.rule { height: .6mm; background: var(--rule); margin: 3mm 0 3mm; }
+.rule { height: .6mm; background: var(--rule); margin: 2.25mm 0; }
 
 /* text blocks */
 h3.s.b { color: var(--blue); }
@@ -37,7 +37,7 @@ h3.s.b { color: var(--blue); }
 .p + .p { margin-top: 2.5mm; }
 .sm { font-size: var(--t-sec); line-height: 1.34; color: var(--muted); }
 .r { color: var(--red); font-weight: 800; } .t { color: var(--blue); font-weight: 800; } .gr { color: var(--easy); font-weight: 800; }
-.blk + .blk { margin-top: 6mm; }
+.blk + .blk { margin-top: 5mm; }
 
 /* row A */
 .ra .left { grid-column: 1 / 5; }
@@ -144,27 +144,27 @@ figcaption .ep.e0 { color: var(--red); } figcaption .ep.e5 { color: var(--blue);
     <div class="blk"><h3 class="s">Data and method</h3>
       <div class="p">Three physical robot studies: 10 tape handovers (20 Oct 2026) [1]; 90 matched SO-101 pairs, 10 tasks (21–22 Oct 2026) [2]; 24&nbsp;HARMONIC participants, 227&nbsp;attempts&nbsp;[3].</div>
       <div class="p">Same units, two counts: <span class="gr">shortcut</span> vs <span class="t">full record</span> (last frame vs full video; full vs partial credit; per attempt vs per correct pickup). Checks: Wilson 95% intervals, three joystick thresholds, scripts that recompute every count.</div></div>
-    <div class="blk"><h3 class="s">Frontier comparison</h3>
-      <div class="p">Same ten clips and review-time limit: last-frame rule vs a vision-language model (≤&nbsp;8&nbsp;frames, one call per clip) plus human review.</div>
+    <div class="blk"><h3 class="s">Proposed frontier comparison</h3>
+      <div class="p">On the same ten clips and time budget, test the last-frame rule against a vision-language model plus human review (≤&nbsp;8&nbsp;frames, one call per clip).</div>
       <table class="ft2"><tr><th>Lower is better</th><th>Last frame</th><th>VLM + review</th></tr>
         <tr><td>False confirmations</td><td class="n">3–5 of 8 on-table</td><td class="p">proposed</td></tr>
         <tr><td>Review minutes / 10 clips</td><td class="n">not timed</td><td class="p">proposed</td></tr></table></div>
   </div>
   <div class="right">
     <h3 class="s b">Main finding</h3>
-    <div class="mf">The last frame overstates deliveries. Eight of ten final frames show the roll on the table; the full videos confirm <span class="t">3</span>, with <span class="r">3</span> misses and 4 unresolved. Including time spent on misses, each delivery cost:</div>
+    <div class="mf">The last frame overstates deliveries. Eight of ten final frames show the roll on the table. The full videos confirm <span class="t">3</span> deliveries and <span class="r">3</span> misses, with 4 unresolved. We counted takeover time across all ten attempts.</div>
     <div class="nums"><div><span class="n">{{SECS}} s</span><span class="l">human takeover, ten clips</span></div><span class="op">÷</span>
       <div><span class="n">3–7</span><span class="l">possible deliveries (3 confirmed)</span></div><span class="op">=</span>
-      <div class="res"><span class="n">{{LO}}–{{HI}} s</span><span class="l">bounds from the four unresolved clips</span></div></div>
+      <div class="res"><span class="n">{{LO}}–{{HI}} s</span><span class="l">Average takeover time per delivery</span></div></div>
     <div class="figbox">
       <div class="ph4">
         <div class="gh">During release: <span class="dif">different</span></div><div class="gh g">Last frame: both look delivered</div>
         {{PH4}}
       </div>
       <div class="strip">{{STRIP}}</div>
-      <div class="rulebox"><b>Rule.</b> A delivery requires a visible handoff, a controlled release and two frames at least one second apart showing the roll free of both grippers. <b class="t">D</b>&nbsp;=&nbsp;delivered · <b class="r">M</b>&nbsp;=&nbsp;missed · <b>?</b>&nbsp;=&nbsp;unresolved.</div>
+      <div class="rulebox"><b>Rule.</b> Count a visible handoff and controlled release if two frames at least one second apart show the roll resting on the table, free of both grippers. <b class="t">D</b>&nbsp;=&nbsp;delivered · <b class="r">M</b>&nbsp;=&nbsp;missed · <b>?</b>&nbsp;=&nbsp;unresolved.</div>
     </div>
-    <div class="cap"><b>Figure 1.</b> Same ten clips, two rules. Unresolved clips bound deliveries at 3–7; sampling uncertainty of the confirmed share (3/10) is a Wilson 95% CI of 10.8–60.3%. A second AI review agreed on all ten judgments. Video: wwqcleverghost, set 1, rev. 4ce05238da5e, Apache 2.0; cropped, arrows added.</div>
+    <div class="cap"><b>Figure 1.</b> Same ten clips, two rules. Unresolved clips bound deliveries at 3–7; sampling uncertainty of the confirmed share (3/10) is a Wilson 95% CI of 10.8–60.3%. Both AI reviews agreed on the full-video judgments. Video: wwqcleverghost, set 1, rev. 4ce05238da5e, Apache 2.0; cropped, arrows added.</div>
   </div>
 </section>
 <div class="rule"></div>
@@ -173,7 +173,7 @@ figcaption .ep.e0 { color: var(--red); } figcaption .ep.e5 { color: var(--blue);
   <div class="f2">
     <div class="fk">Figure 2 · SO-101 robot arm</div>
     <div class="fh">Partial credit separates 41 of 90 pairs, up from 7</div>
-    <div class="ex"><b>Both pen-in-glass attempts timed out. One earned 100 points and the other earned 20.</b> Full credit alone hides such gaps; partial credit reveals 34 more, at least one per task. The operator did not know which controller ran, and every matchup kept its leader.</div>
+    <div class="ex"><b>Both attempts to put the pen in the glass timed out. One scored 80/100 and the other 0/100.</b> The full-credit rule counted a tie. Partial credit separated this pair and 33 others. Scoring was blind to controller identity. All three matchup leaders stayed the same.</div>
     {{TASKS}}
     <div class="credit lg"><span class="sw g"></span>differ on full credit <span class="sw r"></span>added by partial credit <span class="dot">·</span> Data: ishneet · SO-101 paired trials · rev. e4fceebd42a9 [2]</div>
   </div>
@@ -203,7 +203,7 @@ figcaption .ep.e0 { color: var(--red); } figcaption .ep.e5 { color: var(--blue);
       <b>Peer review</b><span>Yiwen Shi’s label-accuracy question led to the full-video delivery rule in Figure 1, re-checked in a second review.</span></div></div>
   <div class="c2"><h3 class="s b">Research materials and references</h3>
     <div class="mat"><div class="qrs"><a href="{{U1}}">{{QR1}}Paper</a><a href="{{U2}}">{{QR2}}Code</a><a href="{{U3}}">{{QR3}}Data</a></div>
-      <div class="refs"><p><a href="{{U2}}">GitHub STATS201-Autumn2026/Yuanjun-Du · tag measurement-2026-12-06</a>: <a href="{{U1}}">paper</a>, Appendix A map, code</p>
+      <div class="refs"><p><a href="{{U2}}">GitHub · STATS201-Autumn2026/Yuanjun-Du</a> · <a href="{{U1}}">paper</a> · <a href="{{MAP}}">Appendix A map</a><br>Poster and code · measurement-2026-12-06-poster-v27</p>
         <p><a href="{{U3}}">Hugging Face DKU-STATS201-Autumn2026/yuanjun-du-robot-metrics-pilot · rev. 4c1ef820c736</a></p></div></div>
     <div class="refs" style="margin-top:2mm"><p>[1] wwqcleverghost (2026). Tape handover, set 1. HF rev. 4ce05238da5e. Apache 2.0. [2] ishneet (2026). SO-101 pairwise evaluation. HF rev. e4fceebd42a9. [3] Newman, B. A., et al. (2021). HARMONIC. IJRR. doi:10.1177/02783649211050677. [4] Atreya, P., et al. (2025). RoboArena. CoRL. [5] Wang, Y. R., et al. (2026). RoboEval. ICRA.</p></div></div>
 </section>
@@ -211,7 +211,7 @@ figcaption .ep.e0 { color: var(--red); } figcaption .ep.e5 { color: var(--blue);
   <div class="c1"><h3 class="s">Disclaimer and honor pledge</h3>
     <div class="p">The author is responsible for the analysis and interpretations in this student project. Estimating savings requires paid time and operating costs for the same jobs. <b>Individual honor pledge.</b> I have neither given nor received any unacknowledged aid on this project. <b style="white-space:nowrap">Yuanjun Du, 6 December 2026.</b></div></div>
   <div class="c2"><h3 class="s">Responsible AI and open science</h3>
-    <div class="p">With course approval, OpenAI Codex helped with code, clip scoring, figures and drafting; Anthropic Claude re-checked all ten clips (agreeing on every sequence judgment, reading nine rather than eight final frames as on-table) and helped design this poster. I checked episode 4 and could not tell a drop from a placement. Code, figures and derived tables are released at the tag above; frames are Apache 2.0; the SO-101 card lists no redistribution license, so only derived tables are shared.</div></div>
+    <div class="p">With course approval, OpenAI Codex helped with code, clip scoring, figures and drafting. Anthropic Claude helped design the poster and reviewed all ten clips after seeing the labels. Both agreed on every full-video judgment. Claude counted nine final frames with the tape on the table. Codex counted eight. I checked episode 4 and could not tell a drop from a placement. The archive includes code and derived tables. Tape frames use Apache 2.0. For SO-101, I share derived tables only because its data card lists no redistribution license.</div></div>
 </section>
 <div class="bbar"></div>
 </div></body></html>

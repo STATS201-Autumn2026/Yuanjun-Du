@@ -19,11 +19,17 @@ Yuanjun Du · STATS 201, Duke Kunshan University · Measurement study, 6 Decembe
 ## Run or inspect
 
 - Paper source and rerun commands: [project/README.txt](project/README.txt). Build with `tectonic main.tex` from `project/`.
-- Poster source (STATS 201 A0 master layout): `poster-src/build_poster.py <data_dir> <frames_dir> <out.html>` with `data_dir = project/source/data` and `frames_dir = project/source/data/frames`; print the HTML to PDF at 1189 × 841 mm. Requires Python with opencv-python and qrcode, plus the Nunito font (see `poster-src/FONTS.txt`). `build_pptx.py` makes the editable PowerPoint.
+- To rebuild both posters, install Nunito as described in [the font notes](poster-src/FONTS.txt), Python packages opencv-python, qrcode, PyMuPDF and python-pptx, and Node.js Playwright with Chromium. Run these commands in this folder. Set POSTER_CHROME to the full browser executable path if using an existing Chrome installation.
+
+```sh
+python poster-src/build_poster.py project/source/data project/source/data/frames poster.html
+node poster-src/render.cjs poster.html 02_A0_Poster.pdf artwork.pdf styles.json
+python poster-src/build_pptx.py 02_A0_Poster.pdf artwork.pdf 02_A0_Poster_Editable.pptx styles.json
+```
 - Second review of the ten tape handovers: [review/Second_AI_Review_Tape_Handover.txt](review/Second_AI_Review_Tape_Handover.txt) with the sampled frames in `review/frames`.
 - Image credits: [PHOTO-NOTICE.txt](PHOTO-NOTICE.txt) and [Apache-2.0.txt](Apache-2.0.txt). No raw SO-101 records, HARMONIC participant logs or full videos are distributed here.
 - [Episode-level handover measurements](supplemental/README.md)
 
 Previous release: [measurement-2026-12-04](../measurement-2026-12-04/README.md).
 
-Note: after the `measurement-2026-12-06` tag, the poster on the main branch received cosmetic fixes: the three statistics now read as one centered equation band, the text is larger and heavier for print, and the pledge name and date stay on one line. Content, numbers and links are unchanged.
+Poster revision v27 uses the 80/100 and 0/100 pen-in-glass pair to illustrate a newly distinguished pair, labels the takeover-time bounds per delivery, and marks the vision-language comparison as proposed. The [poster snapshot](https://github.com/STATS201-Autumn2026/Yuanjun-Du/tree/measurement-2026-12-06-poster-v27/measurement-2026-12-06) includes both poster formats and the source. The paper retains its original 6 December tag.
