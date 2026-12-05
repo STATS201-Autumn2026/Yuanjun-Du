@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=20mm,bottom=19mm,headheight=13pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,caption,fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={When should a firm upgrade its robots’ world model?},pdfauthor={Yuanjun Du},pdfsubject={Measurement of task progress, delivery and operator input}}
+\input{diagram-link}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus .5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize Yuanjun Du}
+\fancyhead[R]{\footnotesize STATS 201 \enspace$\cdot$\enspace Duke Kunshan University}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-1ex plus -.2ex}{.35ex}{\normalfont\Large\bfseries}}
+\makeatother
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\plot}[4]{\par\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#2\linewidth]{figures/#1.pdf}
+  \captionof{figure}{#3}\label{#4}\end{minipage}\par}
+\newcommand{\appendixheading}[2]{%
+  \refstepcounter{section}\addcontentsline{toc}{section}{Appendix \thesection. #1}%
+  {\small\bfseries APPENDIX \thesection\enspace /\enspace\MakeUppercase{#1}\par}%
+  \vspace{5pt}{\fontsize{22}{26}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\coursegit}{https://github.com/STATS201-Autumn2026/Yuanjun-Du}
+\newcommand{\coursedata}{https://huggingface.co/datasets/DKU-STATS201-Autumn2026/yuanjun-du-robot-metrics-pilot}
+\newcommand{\coursecommit}{988c8883fa2f1403a3e5b146e0f52390992ccd51}
+\newcommand{\releasetag}{measurement-2026-12-06}
+\newcommand{\datarev}{4c1ef820c736ca9e9836a0458002deef1a17a46e}
+\begin{document}
+{\fontsize{24}{27}\selectfont\bfseries When should a firm upgrade\\its robots’ world model?\par}
+{\large Measuring task progress, object delivery and operator input\par}
+\smallskip
+{\large Yuanjun Du}\quad Duke Kunshan University \quad$\cdot$\quad 6 December 2026\par
+{\small\itshape Submitted to STATS 201 Introduction to Machine Learning for Social Science, instructed by Prof. Luyao (Sunshine) Zhang, Duke Kunshan University.\par}
+\medskip
+\textbf{Abstract.}
+A firm deciding whether to pay for a world-model upgrade needs to know how much operator time each completed robot job takes. Using records from three physical robot studies, I counted the same attempts two ways: with a common shortcut and with the full record. On an SO-101 robot arm, giving credit only for complete success told two controllers apart in 7 of 90 matched pairs; also counting partial progress told them apart in 41. In ten tape handovers, the last frame showed the roll on the table eight times, but the full videos confirmed only three deliveries; three were drops and four could not be judged. In an assistive feeding study, assistance cut joystick time per attempt for two of 24 people but raised it per successful pickup, because they succeeded less often. A firm estimating the labor behind each accepted job should therefore count failed attempts and the time spent on them.
+
+\section{Question and contribution}
+\topic{Research question and social science context.} When a firm compares two robot controllers, how should it count completed jobs and measure the operator time spent on them? Firms often buy automation to save labor, so a miscounted job misstates the saving~\cite{acemoglu}. In November, I tested whether a world model's ability to rank action plans helped predict the value of an upgrade in simulation~\cite{pilot}. Professor Zhang encouraged me to examine how the trial records measure completed work and the time it takes.
+
+Two controllers putting a pen in a glass both timed out, yet one earned 100 points and the other 20 (Figure~\ref{fig:stop}); counting timeouts as failures would miss the completed job.
+
+\plot{fig1}{.66}{\textbf{One of 62 attempts that reached the time limit earned full credit.} A shows scores and durations for the same pen task from the same starting scene (episodes 42--43). B groups all 180 attempts by how they ended. Bar widths show percentages within each group. Labels count attempts~\cite{so}.}{fig:stop}
+
+\topic{Closest work and contribution.} RoboArena ranks robot policies using paired human judgments~\cite{roboarena}. RoboEval scores task stages~\cite{roboeval}. Neither counts the human time behind an accepted job. Using records a buyer might already have, I show how a common shortcut changes the count in each of three studies.
+
+{\footnotesize
+\textbf{Acknowledgements.} I thank Prof. Luyao Zhang, my instructor and research mentor, for advising the measurement focus, and Yiwen Shi for workshop feedback requesting a label-accuracy check, which led to the delivery review.\par
+\textbf{Team Contribution Statement.} Y.D. framed the question, chose the measurement focus, interpreted the results and approved this version. OpenAI Codex and Anthropic Claude assisted as described in the GenAI statement.\par
+\textbf{Academic Integrity Pledge.} “I affirm that I produced and verified this work, credited all sources and contributions, and followed the course requirements for academic integrity, AI use, and data use.” \textbf{Honor pledge.} “I have neither given nor received any unacknowledged aid on this project.” Yuanjun Du, 6 Dec.\ 2026\par
+{\scriptsize\textbf{Project records.} \href{\coursegit/tree/\releasetag/measurement-2026-12-06}{\nolinkurl{https://github.com/STATS201-Autumn2026/Yuanjun-Du}} (tag \texttt{measurement-2026-12-06})\par
+\href{\coursedata/tree/\datarev/measurement-2026-12-04}{\nolinkurl{https://huggingface.co/datasets/DKU-STATS201-Autumn2026/yuanjun-du-robot-metrics-pilot}} (4c1ef820c736)}\par}
+
+\clearpage
+\section{Data and measurement}
+Table~\ref{tab:design} shows which records stay fixed when the scoring rule or the unit of output changes.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{\textbf{Design of the three within-study comparisons.}}\label{tab:design}
+\small
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\linewidth}{@{}p{.24\linewidth}@{\extracolsep{\fill}}p{.365\linewidth}p{.345\linewidth}@{}}
+\toprule
+\textbf{Records compared} & \textbf{What changes} & \textbf{What we count}\\
+\midrule
+\textbf{SO-101}~\cite{so}\newline 90 pairs, 180 attempts &
+\raggedright Compare full credit alone, three score bands and the original scores. &
+\raggedright Count pairs with unequal scores. Check which controller leads each matchup.\tabularnewline
+\addlinespace[5pt]
+\textbf{Tape handover}~\cite{tape}\newline 10 episodes, set 1 &
+\raggedright Look for the roll in the final frame, then review the full handover. &
+\raggedright Count deliveries, misses and unresolved cases. Calculate takeover seconds per delivery.\tabularnewline
+\addlinespace[5pt]
+\textbf{HARMONIC}~\cite{harmonic}\newline 24 people, 227 attempts &
+\raggedright Divide each person’s joystick time by attempts, then by correct pickups, within each mode. &
+\raggedright Count people who use less time per attempt with assistance but more per correct pickup.\tabularnewline
+\bottomrule
+\end{tabular*}
+\end{minipage}
+
+\topic{Data source and unit.} The units are a matched SO-101 pair, a tape-handover episode (recorded October 20, 2026) and a HARMONIC participant in one control mode. On October 21--22, 2026, three controllers performed ten tasks on one SO-101 arm. For each task, each pair of controllers faced the same starting scene in three paired trials. One operator scored the attempts using a task-specific rubric, with the controller identities concealed~\cite{so}.
+
+\topic{Measurement and evidence quality.} The full-credit rule groups every score below 100 together. The three-level rule separates zero, partial credit (1--99) and full credit (100). Under each rule, the higher-scoring controller wins the pair. Equal scores count as a tie. The original scores provide a check on both rules.
+
+\plot{fig2}{.98}{\textbf{Counting partial progress breaks 34 ties among 90 pairs.} A compares the same paired attempts under both scoring rules. In B, each cell counts pairs in which one controller earned partial credit and the other scored zero. The right column sums the three controller matchups for each task~\cite{so}.}{fig:pairs}
+
+\topic{What changed?} All 34 broken ties involved partial credit versus zero. Comparing pairs by the original 0--100 scores gives exactly the same wins, losses and ties as the three-level rule. For example, molmoact2 had one win and 29 ties against pi05 under the full-credit rule. With partial credit it had three wins, one loss and 26 ties. The leader stayed the same in all three matchups. To put a price on a partial result, a buyer would also need to time the work required to finish or repeat it.
+
+\clearpage
+\section{Method and evaluation}
+\topic{Main empirical purpose and design.} The purpose is measurement: before forecasting the value of an upgrade, check whether the outcome being forecast is counted correctly. In each study I hold the records fixed and compare a shortcut count with a count from the full record on the same units. The critical assumption is that the full record (complete video, stage scores and all joystick input) is closer to the work a buyer pays for.
+
+\topic{Evaluation.} I report how many units change classification, with Wilson 95\% intervals: 3 of 10 confirmed deliveries (10.8--60.3\%) and 2 of 24 reversals (2.3--25.8\%). Unresolved handovers give bounds rather than a point estimate. Checks use three joystick thresholds and the 19 people with five attempts per mode, and reruns reproduce every count. A shortcut is acceptable only if it agrees with the full record on the same units.
+
+\topic{Applying the design to deliveries.} Episodes 0 and 5 both end with the roll on the table. In episode 0 it fell from the receiving gripper; in episode 5 the gripper set it down (Figure~\ref{fig:tape}). Both logged about 8.9 seconds of human takeover.
+
+\topic{Delivery rule.} Across all ten episodes~\cite{tape}, a confirmed delivery needs a visible transfer, a controlled placement and two clear frames at least one second apart with the roll free of both grippers. A drop without recovery is a miss; an obscured or truncated outcome stays unresolved. The rule was written before the sequence review; Codex had already seen the recordings, so its review was not blind. A second AI review (Claude), not blind to the first labels, agreed on all ten judgments and read one more final frame as on-table.
+
+\plot{fig3}{.70}{\textbf{The roll was on the table in eight final frames. Three sequences showed a completed delivery.} A follows two rolls through release. Arrows mark the roll, and frame numbers start at zero in each episode (30 frames/s). B links each final-frame reading to its sequence judgment. Cropped head-camera frames from wwqcleverghost, Apache 2.0~\cite{tape}.}{fig:tape}
+
+\topic{What the final frame misses.} The eight final frames with a roll on the table came from three confirmed deliveries, three visible misses and two unresolved attempts. Episode 2 shows why some cases stay unresolved: the dataset marks it as completed autonomously, but less than one second of video remains after release, too little to confirm a stable placement.
+
+\topic{Takeover time per delivery.} The ten attempts contain 1,835 frames of human control at 30 frames/s, or 61.17 seconds in total~\cite{tape}. If all four unresolved attempts delivered the roll, that total covers seven deliveries, or 8.74 seconds each. If none did, it covers three, or 20.39 seconds each. Both include the time spent on misses.
+
+\clearpage
+\section{Initial findings and response to feedback}
+\topic{Initial finding and limits.} Each shortcut changed the answer. Operator time gives the clearest case. HARMONIC participants steered a robot-held fork toward a marshmallow~\cite{harmonic}. For each person and mode, let $T$ be total active joystick seconds, $N$ all logged attempts and $C$ correct pickups. An interval counts as active when any joystick axis exceeds 0.10 in absolute value at its start. A failed pickup contributes its input time to $T$. For $C>0$,
+\begin{equation}
+\frac{T}{C}=\frac{T/N}{C/N}.
+\label{eq:rate}
+\end{equation}
+Participant p113 made five attempts in each mode. With assistance, average joystick time per attempt fell from 31.59 to 12.56 seconds, but correct pickups fell from five to one. Time per correct pickup rose from 31.59 to 62.79 seconds. Across participants, direct control yielded 76 correct pickups in 112 attempts and assistance yielded 72 in 115. Pooled across people, joystick time per correct pickup fell from 38.36 to 28.40 seconds, so assistance saved time on average; the reversal affects two people (Figure~\ref{fig:input}).
+
+\plot{fig4}{.63}{\textbf{Assistance reduced time per attempt but raised time per correct pickup for two of 24 people.} In A, each point is one person. Both axes subtract direct-control time from assisted time. Diamonds mark the two reversals. B shows how five attempts in each mode produced the reversal for p113~\cite{harmonic}.}{fig:input}
+
+\topic{Sensitivity to the definition of active time.} The same two people showed a reversal at joystick thresholds of 0.05, 0.10 and 0.15. Both also appear among the 19 people who made five attempts in each mode (Table~\ref{tab:checks}). I chose the modes and threshold after looking at participant p100, so the three-threshold check guards against that choice.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{\textbf{How each person's active joystick time changed with assistance.} Each count compares assisted with direct control for the same person. The counts are the same at all three activity thresholds.}\label{tab:checks}
+\small\centering
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}\toprule
+ & & \multicolumn{3}{c}{Seconds per attempt and per correct pickup}\\
+\cmidrule(l){3-5}
+Coverage & People & Both lower & Both higher & Lower per attempt, higher per pickup\\\midrule
+All paired participants & 24 & 17 & 5 & 2\\
+Five attempts in each mode & 19 & 13 & 4 & 2\\\bottomrule
+\end{tabular*}
+\end{minipage}
+
+A buyer should therefore count human time per accepted job, including time spent on misses; this is the outcome a world-model plan score would have to forecast. Limits: one operator scored SO-101, and joystick time is active input rather than paid time.
+
+\topic{Progress and next revision.} Instructor feedback $\rightarrow$ I moved from forecasting upgrade value to checking how outcomes are counted $\rightarrow$ Figures~\ref{fig:stop}--\ref{fig:input} $\rightarrow$ reruns reproduce every count. Workshop feedback from Yiwen Shi asking for a label-accuracy check $\rightarrow$ a written delivery rule and full-video review $\rightarrow$ Figure~\ref{fig:tape} $\rightarrow$ next tests in Appendix~B.
+
+\topic{Week 6 feedback question.} On November 29 I asked whether to use the share of attempts earning full credit as the main SO-101 outcome and to report duration separately for operator stops and timeouts. Following the advice to examine how the records measure completed work, I did not adopt full credit alone: it separates 7 of 90 pairs, while counting partial progress separates 41 (Figure~\ref{fig:pairs}). Figure~\ref{fig:stop}B reports stop reasons separately: 1 of 62 timed-out attempts earned full credit.
+
+\clearpage
+\section*{References and research statements}
+\begingroup\small\raggedright
+\makeatletter\renewcommand{\section}[2]{}\makeatother
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{harmonic} Newman, B. A., Aronson, R. M., Srinivasa, S. S., Kitani, K., and Admoni, H. (2021, online). HARMONIC: A multimodal dataset of assistive human--robot collaboration. \emph{International Journal of Robotics Research}. \href{https://doi.org/10.1177/02783649211050677}{Article}. \href{https://harplab.github.io/harmonic/}{HARP Lab text archive, v1.0.0}.
+\bibitem{so} ishneet (2026). \emph{SO-101 pairwise policy evaluation}. Operator scores, task rubrics and paired records, revision \texttt{e4fceebd42a9}. \href{https://huggingface.co/datasets/ishneet/so101-pairwise-eval/tree/e4fceebd42a9c5fc6ae78f5a79745f732acea5bb}{Hugging Face dataset}.
+\bibitem{roboarena} Atreya, P., et al. (2025). RoboArena: Distributed real-world evaluation of generalist robot policies. \emph{Conference on Robot Learning}, PMLR 305, 336--364. \href{https://proceedings.mlr.press/v305/atreya25a.html}{Proceedings}.
+\bibitem{roboeval} Wang, Y. R., et al. (2026). RoboEval: Where robotic manipulation meets structured and scalable evaluation. \emph{IEEE International Conference on Robotics and Automation}. \href{https://doi.org/10.1109/ICRA57385.2026.11697082}{doi:10.1109/ICRA57385.2026.11697082}.
+\bibitem{acemoglu} Acemoglu, D. (2025). The simple macroeconomics of AI. \emph{Economic Policy}, 40, 13--58. \href{https://doi.org/10.1093/epolic/eiae042}{doi:10.1093/epolic/eiae042}.
+\bibitem{tape} wwqcleverghost (2026). \emph{Real-robot tape handover with takeovers}, set 1, revision \texttt{4ce05238da5e}. \href{https://huggingface.co/datasets/wwqcleverghost/eval-v4-react_h32_k8_s4_takeover/tree/4ce05238da5ef87903d556a2e878d6372066f5b8}{Video, episode metadata and data card}.
+\bibitem{pilot} Du, Y. (2026). \emph{STATS 201 progress report}, November 29. \href{\coursegit/tree/\coursecommit/progress-report}{Course repository and reproduction instructions}.
+\bibitem{amazon} Allgor, R., Cezik, T., and Chen, D. (2023). Algorithm for robotic picking in Amazon fulfillment centers enables humans and robots to work together effectively. \emph{INFORMS Journal on Applied Analytics}. \href{https://doi.org/10.1287/inte.2022.1143}{doi:10.1287/inte.2022.1143}.
+\end{thebibliography}
+\endgroup
+
+\topic{Course-project disclaimer.} The three physical studies measure performance on the recorded tasks. The November simulation used assumed prices. For a commercial example, Amazon reported that its picking algorithm cut the distance driven per unit picked by 62\% and the number of drives required by 31\%~\cite{amazon}. Estimating savings for a buyer in our setting would require the corresponding operating and cost records.
+
+\topic{Responsible AI and data governance.} Operators may be watching a robot, waiting or correcting a failed job while the joystick is idle. A manager estimating staffing needs would need paid-time and accepted-output records for the same jobs. Figure~\ref{fig:input} uses the HARMONIC participant codes. The source package includes credits, frame numbers, a cropping notice and the Apache 2.0 license for the six images in Figure~\ref{fig:tape}. The SO-101 data card lists no redistribution license. The package provides derived counts and instructions for accessing the original records.
+
+\topic{Open science and reproducibility.} The source package includes the scoring rule, episode labels, figure inputs, scripts and instructions for rerunning the analysis. The SO-101 check returns seven pairs with unequal scores under full credit and 41 under three levels. The HARMONIC check recovers the two reversals in Table~\ref{tab:checks}. Recounting the saved tape labels gives three deliveries, three misses and four unresolved episodes. A second AI review record lists the frames and reasons for each episode. The \href{\coursegit/tree/abffcbfbf081a13272755bd49c75542db9c164a0}{October 29 course snapshot} archives the earlier course materials.
+
+\topic{GenAI use statement.} With instructor authorization, Y.D. used two tools. OpenAI Codex (November--December 2026) wrote and checked the analysis code, applied both video rules to the tape handovers, annotated six frames, generated Figures~\ref{fig:stop}--\ref{fig:input} and drafted text. Anthropic Claude (Opus 5.5, 4--6 December 2026) re-checked all ten handover judgments from frames sampled around each release, revised this report to the course template (the method, evaluation and feedback sections, the Appendix~B openings and the Appendix~A pipeline) and designed the poster. Y.D. set the question and measurement focus, chose which revisions to keep, rejected drafts with small text or unclear structure and approved the final wording. Scripts recompute every reported number from the released data.
+
+\clearpage
+\appendix
+\appendixheading{Measurement design}{How should a buyer count completed work?}
+Each comparison follows the same attempts or participants. A different scoring rule, view of the task or unit of output can change what those records tell a buyer.
+\renewcommand{\thefigure}{A\arabic{figure}}\renewcommand{\theHfigure}{appendix.A.\arabic{figure}}\setcounter{figure}{0}
+\par\vspace{8pt}
+\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/method-map-body.pdf}
+\captionsetup{skip=7pt}
+\captionof{figure}{\textbf{Three ways to measure the work behind a robot task.} The top two rows trace the question through data, method, evaluation, evidence and revision, in numbered order. Below, each arrow connects a measurement rule to its result in the same records. The tape symbols follow episode order. Joystick time measures active input and includes unsuccessful attempts~\cite{so,tape,harmonic}.}\label{fig:map}
+\end{minipage}
+\par\vspace{9pt}
+{\small\raggedright\textbf{Editable figure.} \openmap. The PDF includes \texttt{method-map.drawio} as an attachment. The same source file is archived at the course release below.\par}
+\vspace{3pt}
+{\footnotesize\raggedright\href{\coursegit/blob/\releasetag/measurement-2026-12-06/04_Method_Map.drawio}{\nolinkurl{https://github.com/STATS201-Autumn2026/Yuanjun-Du/blob/}\newline\texttt{\detokenize{measurement-2026-12-06/measurement-2026-12-06/04_Method_Map.drawio}}}\par}
+
+\clearpage
+\appendixheading{Future research roadmap}{What would it take to value an upgrade?}
+\topic{What future researchers can build on.} The released rules, labels and rerun scripts let others apply the same three checks to new robot trials. The current records show which jobs earned credit and how long operators used the controls, but leave the cost of recovering a failed job open.
+
+\topic{Why this is the main method now.} Any forecast of upgrade value inherits errors in the outcome it predicts, so measurement comes first. The records support counting and bounding outcomes, not causal claims about controllers or costs; those need the job-level paid-time records described below.
+
+\topic{Data and measurement.} Two human reviewers would score the ten tape clips independently using the same delivery rule, with earlier labels hidden. A three-by-three table would show where the reviewers agreed on delivery, miss or unresolved. For each disagreement, the reviewers would mark the relevant frames. A third reader would adjudicate and retain the unresolved label when the footage is inconclusive.
+
+\topic{Explanation.} For each disagreement, identify what the camera showed at transfer, at contact with the table and after release. The marked frames would help the third reader judge whether evidence was missing or whether the readers interpreted the same visible action differently. Repeat the check on another recording set.
+
+\topic{Prediction.} Record pilot results and a plan-ranking score before deployment. Later, measure recovery minutes per accepted job. Compare forecasts with and without the score on the same held-out controller families. Report the average absolute error in minutes and which upgrades the two forecasts would select at the stated prices.
+
+\topic{Causal inference.} Run both controllers across comparable shifts. Where feasible, randomize their order and record training, job mix, paid recovery time and any effect of the previous shift's controller. Compare paid minutes at the same accepted output across repeated shifts and check whether operators followed the assigned order.
+
+\topic{Optimization.} Use accepted deliveries and paid minutes to choose when an operator takes over. Compare the proposed policy with a fixed takeover rule on the same held-out jobs. Minimize paid minutes subject to a minimum acceptance rate and report how often each policy misses that target.
+
+\topic{Frontier method.} Could a vision-language model flag uncertain deliveries and save review time? Select up to eight frames per clip using a rule set in advance, then make one model call per clip. Compare its decisions with a final-frame rule on the same ten episodes. Two reviewers would independently supply reference labels before seeing either method's decisions. Keep unresolved cases in the comparison.
+
+\topic{When to revise the rule.} Count false confirmations, unresolved cases and review minutes per ten episodes. To adopt the model-assisted review, I would require it to flag every confirmed miss, identify at least as many true deliveries as the final-frame rule and save review time without increasing false confirmations. I would test any revised rule on a fresh set of clips.
+
+\topic{Stakeholder and SDG connection.} SDG target 8.2 concerns productivity through technological upgrading. An operations buyer could track accepted deliveries per paid hour. Checking each acceptance against the independent labels would show whether an apparent productivity gain came from counting dropped objects as completed work.
+\end{document}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Robot Work Poster</title>
+<style>
+@font-face { font-family: "Nunito"; src: url("{{FONTDIR}}/Nunito.ttf") format("truetype"); font-weight: 200 1000; font-style: normal; }
+@font-face { font-family: "Nunito"; src: url("{{FONTDIR}}/Nunito-Italic.ttf") format("truetype"); font-weight: 200 1000; font-style: italic; }
+@page { size: 1189mm 841mm; margin: 0; }
+:root { --ink:#183447; --blue:#003a81; --green:#006f3f; --muted:#395361; --rule:#aac3bb; --fig:#ecf4f2; --red:#c4472c; --easy:#7f8a91;
+  --t-body: 27pt; --t-sec: 24.5pt; --t-head: 40pt; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1189mm; height: 841mm; background: #fff; color: var(--ink); font-family: "Nunito", "Helvetica Neue", Arial, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 1189mm; height: 841mm; padding: 0 40mm 0; display: flex; flex-direction: column; }
+.rd { margin-top: auto !important; padding-bottom: 10mm !important; }
+.bar { position: absolute; top: 0; left: 0; right: 0; height: 6.3mm; background: var(--blue); }
+.g12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 12mm; }
+b, strong { font-weight: 800; }
+
+/* header */
+header { padding-top: 9.5mm; }
+.hrow { display: grid; grid-template-columns: 1fr 140mm; column-gap: 20mm; align-items: start; }
+h1 { font-weight: 800; font-size: 86pt; line-height: 1.02; color: var(--ink); letter-spacing: -.01em; }
+.subt { font-size: 40pt; font-weight: 700; color: var(--blue); margin-top: 3mm; }
+.logo { width: 140mm; margin-top: 4mm; }
+.auth { font-size: 30pt; color: var(--muted); margin-top: 4mm; }
+.auth b { color: var(--ink); }
+.subm { font-size: 24.5pt; color: var(--muted); margin-top: 1.5mm; }
+.ack { margin-top: 5mm; font-size: var(--t-sec); line-height: 1.36; }
+.ack h3, h3.s { font-size: var(--t-head); font-weight: 800; color: var(--green); margin-bottom: 1.5mm; line-height: 1.15; }
+.ack h3 { font-size: 32pt; }
+.ack2 { display: grid; grid-template-columns: 1.55fr 1fr; column-gap: 14mm; }
+.ack2 > div + div { border-left: .5mm solid var(--rule); padding-left: 10mm; }
+.rule { height: .6mm; background: var(--rule); margin: 3mm 0 3mm; }
+
+/* text blocks */
+h3.s.b { color: var(--blue); }
+.p { font-size: var(--t-body); line-height: 1.34; }
+.p + .p { margin-top: 2.5mm; }
+.sm { font-size: var(--t-sec); line-height: 1.34; color: var(--muted); }
+.r { color: var(--red); font-weight: 800; } .t { color: var(--blue); font-weight: 800; } .gr { color: var(--easy); font-weight: 800; }
+.blk + .blk { margin-top: 6mm; }
+
+/* row A */
+.ra .left { grid-column: 1 / 5; }
+.ra .right { grid-column: 5 / 13; }
+.mf { font-size: 29pt; line-height: 1.3; }
+.nums { display: grid; grid-template-columns: 1fr 16mm 1fr 16mm 1.3fr; align-items: stretch; margin: 4mm 0 5mm; }
+.nums > div { background: #f4f8f7; border-top: 1.2mm solid var(--blue); padding: 3.5mm 6mm 3mm; }
+.nums > div.res { border-top-color: var(--red); }
+.nums .n { font-size: 62pt; font-weight: 800; color: var(--blue); line-height: 1; white-space: nowrap; }
+.nums .op { font-size: 50pt; color: var(--easy); font-weight: 300; display: flex; align-items: center; justify-content: center; }
+.nums .l { font-size: 24pt; color: var(--muted); display: block; font-weight: 600; }
+.nums > div { display: flex; flex-direction: column; }
+.figbox { background: var(--fig); padding: 6mm 7mm 5mm; }
+.ph4 { display: grid; grid-template-columns: 1fr 1fr 7mm 1fr 1fr; column-gap: 3.5mm; row-gap: 2mm; }
+.gh { font-size: 25pt; font-weight: 800; padding-bottom: 1mm; border-bottom: .6mm solid var(--ink); }
+.gh.g { color: var(--easy); border-color: var(--easy); } .gh .dif { color: var(--red); }
+.ph4 .gh:nth-of-type(1) { grid-column: 1 / 3; } .ph4 .gh:nth-of-type(2) { grid-column: 4 / 6; }
+.ph4 figure:nth-of-type(1) { grid-column: 1; } .ph4 figure:nth-of-type(2) { grid-column: 2; }
+.ph4 figure:nth-of-type(3) { grid-column: 4; } .ph4 figure:nth-of-type(4) { grid-column: 5; }
+figure { margin: 1.4mm 0 0; }
+.pb { position: relative; aspect-ratio: 2.75/1; overflow: hidden; border-radius: 1mm; }
+.pb img, .pb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+figure.e0 .pb { box-shadow: 0 -1.4mm 0 var(--red); } figure.e5 .pb { box-shadow: 0 -1.4mm 0 var(--blue); }
+figcaption { font-size: 23.5pt; margin-top: 1.2mm; white-space: nowrap; }
+figcaption b { color: var(--muted); margin-right: 1mm; } figcaption .ep { font-weight: 800; }
+figcaption .ep.e0 { color: var(--red); } figcaption .ep.e5 { color: var(--blue); }
+.strip { margin-top: 4mm; }
+.srow { display: grid; grid-template-columns: 118mm repeat(10, 1fr); column-gap: 2.4mm; align-items: center; margin-top: 1.4mm; }
+.sl { font-size: 23pt; color: var(--muted); text-align: right; padding-right: 3mm; white-space: nowrap; }
+.c { text-align: center; }
+.ft { font-size: 26pt; font-weight: 800; } .ft.on { color: var(--easy); } .ft.off { color: #b9c4c8; }
+.j { font-size: 26pt; font-weight: 800; height: 12mm; line-height: 12mm; border-radius: 1mm; color: #fff; }
+.j.d { background: var(--blue); } .j.m { background: var(--red); } .j.u { background: #fff; color: var(--easy); box-shadow: inset 0 0 0 .5mm var(--easy); }
+.en { font-size: 22.5pt; color: var(--muted); }
+.cap { font-size: var(--t-sec); line-height: 1.32; margin-top: 3mm; color: var(--ink); }
+.cap b { color: var(--ink); }
+.rulebox { font-size: 23.5pt; line-height: 1.32; margin-top: 3mm; padding-top: 2.5mm; border-top: .4mm solid var(--rule); }
+.ft2 { width: 100%; border-collapse: collapse; margin-top: 3mm; font-size: 24pt; line-height: 1.25; }
+.ft2 th { text-align: left; font-size: 23pt; color: var(--muted); padding: 0 3mm 1.5mm 0; border-bottom: .5mm solid var(--ink); font-weight: 800; }
+.ft2 td { padding: 1.4mm 3mm 1.4mm 0; border-bottom: .35mm solid var(--rule); }
+.ft2 td.n { font-weight: 800; } .ft2 td.p { font-style: italic; color: var(--muted); }
+
+/* row B */
+.rb .f2 { grid-column: 1 / 7; } .rb .f3 { grid-column: 7 / 13; }
+.rb .f2, .rb .f3 { background: var(--fig); padding: 6mm 7mm 5mm; display: flex; flex-direction: column; }
+.rb .credit { margin-top: auto; padding-top: 2mm; }
+.ex { font-size: 24pt; line-height: 1.32; margin-top: 3mm; padding: 3mm 0 3mm 5mm; border-left: 1mm solid var(--red); }
+.stat2 { display: flex; align-items: baseline; gap: 5mm; margin-top: 3mm; }
+.stat2 .n { font-size: 60pt; font-weight: 800; line-height: 1; white-space: nowrap; } .stat2 .n .g { color: var(--easy); } .stat2 .n .t { color: var(--blue); } .stat2 .n .ar { color: var(--easy); font-weight: 300; padding: 0 2mm; }
+.stat2 .x { font-size: 24.5pt; color: var(--ink); line-height: 1.3; }
+.fk { font-size: 24pt; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--green); }
+.fh { font-size: 36pt; font-weight: 800; color: var(--blue); line-height: 1.12; margin-top: 1mm; }
+.chart { width: 100%; display: block; margin-top: 3mm; overflow: visible; }
+.chart .ax { font-size: 8.6px; fill: var(--muted); font-family: Nunito, Arial, sans-serif; } .chart .ax2 { font-size: 7.7px; fill: var(--ink); font-family: Nunito, Arial, sans-serif; }
+.chart .lab { font-size: 10px; font-weight: 800; font-family: Nunito, Arial, sans-serif; }
+.sw { display: inline-block; width: 5.5mm; height: 5.5mm; border-radius: .8mm; vertical-align: -.4mm; margin: 0 1.5mm 0 0; } .sw.g { background: #6b747c; } .sw.r { background: var(--red); margin-left: 4mm; }
+.hx { display: grid; grid-template-columns: 1fr 140mm; column-gap: 6mm; align-items: center; }
+.call { font-size: 24pt; line-height: 1.3; border-left: .8mm solid var(--red); padding-left: 4.5mm; }
+.call .big { font-size: 34pt; font-weight: 800; color: var(--red); display: block; line-height: 1.05; margin: 1mm 0 2mm; }
+.call table { border-collapse: collapse; font-size: 23pt; } .call td { padding: .5mm 3mm .5mm 0; } .call td.n { text-align: right; font-weight: 800; }
+.call tr.hd td { color: var(--muted); font-size: 22.5pt; }
+.credit { font-size: 23pt; color: var(--muted); margin-top: 2mm; }
+
+/* rows C, D */
+.rc .c1, .rd .c1 { grid-column: 1 / 7; } .rc .c2, .rd .c2 { grid-column: 7 / 13; }
+.rd { margin: 6mm -40mm 0; padding: 5mm 40mm 6mm; background: #f4f8f7; border-top: .6mm solid var(--rule); }
+.rd h3.s { font-size: 30pt; } .rd .p { font-size: 24pt; line-height: 1.32; }
+.bbar { position: absolute; bottom: 0; left: 0; right: 0; height: 4mm; background: var(--blue); }
+.mat { display: grid; grid-template-columns: auto 1fr; column-gap: 6mm; align-items: start; }
+.qrs { display: flex; gap: 5mm; }
+.qrs a { color: var(--ink); text-decoration: none; display: block; text-align: center; font-size: 23pt; font-weight: 800; }
+.qrs div { text-align: center; font-size: 23pt; font-weight: 800; }
+.qr { width: 34mm; height: 34mm; display: block; margin-bottom: 1mm; }
+.refs { font-size: 23.5pt; line-height: 1.3; }
+.dl { display: grid; grid-template-columns: 58mm 1fr; column-gap: 6mm; row-gap: 2mm; font-size: 25.5pt; line-height: 1.32; }
+.dl b { color: var(--blue); }
+.refs p + p { margin-top: 1mm; } .refs a { color: var(--blue); text-decoration: none; }
+</style></head>
+<body><div class="page">
+<div class="bar"></div>
+<header>
+  <div class="hrow">
+    <div>
+      <h1>When should a firm upgrade its robots’ world model?</h1>
+      <div class="subt">Shortcut success counts misjudge the human work behind robot jobs</div>
+      <div class="auth"><b>Yuanjun Du</b> · Duke Kunshan University · 6 December 2026</div>
+      <div class="subm">Submitted to STATS 201 Introduction to Machine Learning for Social Science, instructed by Prof. Luyao (Sunshine) Zhang, Duke Kunshan University.</div>
+    </div>
+    <img class="logo" src="{{LOGO}}" alt="Duke Kunshan University">
+  </div>
+  <div class="ack"><h3>Acknowledgements and author contributions</h3>
+    <div class="ack2"><div>This project began in STATS 201, Machine Learning for Social Science, at Duke Kunshan University. I thank Prof. Luyao Zhang, my course instructor and research mentor, for advising the focus on measurement; Shilin Ou, whose seminar on borrowed financing estimates led me to check where outcome numbers come from; and Yiwen Shi, whose workshop question about label accuracy led to the delivery-label review.</div>
+    <div><b>Author contributions.</b> Y.D. chose the measures, reviewed episode 4, interpreted the results and approved the figures. With course approval, OpenAI Codex and Anthropic Claude assisted (see Responsible AI).</div></div></div>
+</header>
+<div class="rule"></div>
+
+<section class="g12 ra">
+  <div class="left">
+    <div class="blk"><h3 class="s">Question and contribution</h3>
+      <div class="p">Before pricing a world-model upgrade, how should a buyer count completed jobs and the operator time they require? Buyers and the operators who fix failed jobs both depend on the answer.</div>
+      <div class="p sm">Prior work ranks robot policies by paired human judgments (RoboArena [4]) or scores task stages (RoboEval [5]). I count the human time behind accepted output.</div></div>
+    <div class="blk"><h3 class="s">Data and method</h3>
+      <div class="p">Records held fixed in three physical robot studies: 10 tape handovers (20 Oct 2026) [1]; 90 matched SO-101 pairs, 10 tasks (21–22 Oct 2026) [2]; 24 HARMONIC participants, 227 attempts [3].</div>
+      <div class="p">Same units, two counts: <span class="gr">shortcut</span> vs <span class="t">full record</span> (last frame vs full video; full vs partial credit; per attempt vs per correct pickup). Checks: Wilson 95% intervals, three joystick thresholds, scripts that recompute every count.</div></div>
+    <div class="blk"><h3 class="s">Frontier comparison</h3>
+      <div class="p">Same ten clips and review-time limit: last-frame rule vs a vision-language model (≤&nbsp;8&nbsp;frames, one call per clip) plus human review.</div>
+      <table class="ft2"><tr><th>Lower is better</th><th>Last frame</th><th>VLM + review</th></tr>
+        <tr><td>False confirmations</td><td class="n">3–5 of 8 on-table</td><td class="p">proposed</td></tr>
+        <tr><td>Review minutes / 10 clips</td><td class="n">not timed</td><td class="p">proposed</td></tr></table></div>
+  </div>
+  <div class="right">
+    <h3 class="s b">Main finding</h3>
+    <div class="mf">The last frame overstates deliveries. Eight of ten final frames show the roll on the table; the full videos confirm <span class="t">3</span>, with <span class="r">3</span> misses and 4 unresolved. Including time spent on misses, each delivery cost:</div>
+    <div class="nums"><div><span class="n">{{SECS}} s</span><span class="l">human takeover, ten clips</span></div><span class="op">÷</span>
+      <div><span class="n">3–7</span><span class="l">possible deliveries (3 confirmed)</span></div><span class="op">=</span>
+      <div class="res"><span class="n">{{LO}}–{{HI}} s</span><span class="l">bounds from the four unresolved clips</span></div></div>
+    <div class="figbox">
+      <div class="ph4">
+        <div class="gh">During release: <span class="dif">different</span></div><div class="gh g">Last frame: both look delivered</div>
+        {{PH4}}
+      </div>
+      <div class="strip">{{STRIP}}</div>
+      <div class="rulebox"><b>Rule.</b> A delivery requires a visible handoff, a controlled release and two frames at least one second apart showing the roll free of both grippers. <b class="t">D</b>&nbsp;=&nbsp;delivered · <b class="r">M</b>&nbsp;=&nbsp;missed · <b>?</b>&nbsp;=&nbsp;unresolved.</div>
+    </div>
+    <div class="cap"><b>Figure 1.</b> Same ten clips, two rules. Unresolved clips bound deliveries at 3–7; sampling uncertainty of the confirmed share (3/10) is a Wilson 95% CI of 10.8–60.3%. A second AI review agreed on all ten judgments. Video: wwqcleverghost, set 1, rev. 4ce05238da5e, Apache 2.0; cropped, arrows added.</div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<section class="g12 rb">
+  <div class="f2">
+    <div class="fk">Figure 2 · SO-101 robot arm</div>
+    <div class="fh">Partial credit separates 41 of 90 pairs, up from 7</div>
+    <div class="ex"><b>Both pen-in-glass attempts timed out. One earned 100 points and the other earned 20.</b> Full credit alone hides such gaps; partial credit reveals 34 more, at least one per task. The operator did not know which controller ran, and each controller matchup kept the same leader.</div>
+    {{TASKS}}
+    <div class="sm"><span class="sw g"></span>differ on full credit <span class="sw r"></span>added by partial credit</div>
+    <div class="credit">Data: ishneet · SO-101 paired trials · rev. e4fceebd42a9 [2]</div>
+  </div>
+  <div class="f3">
+    <div class="fk">Figure 3 · HARMONIC assistive feeding</div>
+    <div class="fh">Two people used less joystick time per attempt but more per correct pickup</div>
+    <div class="sm" style="margin-top:2mm">Each point is one person. Reversals: 2 of 24 (95% CI 2.3–25.8%). Time per success = time per attempt ÷ success rate.</div>
+    <div class="hx">
+      {{SCATTER}}
+      <div class="call">Participant p113<span class="big">2× the time per success</span>
+        <table><tr class="hd"><td>active s</td><td class="n">direct</td><td class="n">assisted</td></tr>
+        <tr><td>per attempt</td><td class="n">{{DATT}}</td><td class="n">{{AATT}}</td></tr>
+        <tr><td>per pickup</td><td class="n">{{DPK}}</td><td class="n" style="color:var(--red)">{{APK}}</td></tr>
+        <tr><td>correct</td><td class="n">5 / 5</td><td class="n">1 / 5</td></tr></table></div>
+    </div>
+    <div class="sm">17 people fell on both measures and 5 rose; the 2 reversals hold at joystick thresholds 0.05, 0.10 and 0.15.</div>
+    <div class="credit">Study: Newman et al. (2021) · HARMONIC v1.0.0 · doi:10.1177/02783649211050677 [3]</div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<section class="g12 rc">
+  <div class="c1"><h3 class="s b">Limits, next test and SDG</h3>
+    <div class="dl"><b>Limit</b><span>One operator scored SO-101; joystick time is active input, not paid time; no savings are claimed.</span>
+      <b>Next test</b><span>Run the frontier comparison; adopt model review only if it flags every confirmed miss and saves review minutes.</span>
+      <b>SDG 8.2</b><span>Beneficiaries: buyers and operators. Indicator: accepted jobs per paid hour. Trade-off: stricter acceptance lowers counted output at first.</span>
+      <b>Peer review</b><span>Yiwen Shi’s label-accuracy question led to the full-video delivery rule in Figure 1, re-checked in a second review.</span></div></div>
+  <div class="c2"><h3 class="s b">Research materials and references</h3>
+    <div class="mat"><div class="qrs"><a href="{{U1}}">{{QR1}}Paper</a><a href="{{U2}}">{{QR2}}Code</a><a href="{{U3}}">{{QR3}}Data</a></div>
+      <div class="refs"><p><a href="{{U2}}">GitHub STATS201-Autumn2026/Yuanjun-Du · tag measurement-2026-12-06</a>: <a href="{{U1}}">paper</a>, Appendix A map, code</p>
+        <p><a href="{{U3}}">Hugging Face DKU-STATS201-Autumn2026/yuanjun-du-robot-metrics-pilot · rev. 4c1ef820c736</a></p></div></div>
+    <div class="refs" style="margin-top:2mm"><p>[1] wwqcleverghost (2026). Tape handover, set 1. HF rev. 4ce05238da5e. Apache 2.0. [2] ishneet (2026). SO-101 pairwise evaluation. HF rev. e4fceebd42a9. [3] Newman, B. A., et al. (2021). HARMONIC. IJRR. doi:10.1177/02783649211050677. [4] Atreya, P., et al. (2025). RoboArena. CoRL. [5] Wang, Y. R., et al. (2026). RoboEval. ICRA.</p></div></div>
+</section>
+<section class="g12 rd">
+  <div class="c1"><h3 class="s">Disclaimer and honor pledge</h3>
+    <div class="p">The author is responsible for the analysis and interpretations in this student project. Estimating savings requires paid time and operating costs for the same jobs. <b>Individual honor pledge.</b> I have neither given nor received any unacknowledged aid on this project. <b>Yuanjun&nbsp;Du, 6&nbsp;December&nbsp;2026.</b></div></div>
+  <div class="c2"><h3 class="s">Responsible AI and open science</h3>
+    <div class="p">With course approval, OpenAI Codex helped with code, clip scoring, figures and drafting; Anthropic Claude re-checked all ten clips (agreeing on every sequence judgment, reading nine rather than eight final frames as on-table) and helped design this poster. I checked episode 4 and could not tell a drop from a placement. Code, figures and derived tables are released at the tag above; frames are Apache 2.0; the SO-101 card lists no redistribution license, so only derived tables are shared.</div></div>
+</section>
+<div class="bbar"></div>
+</div></body></html>

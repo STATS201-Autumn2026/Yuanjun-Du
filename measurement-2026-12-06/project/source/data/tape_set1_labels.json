@@ -1,0 +1,166 @@
+{
+  "source": "https://huggingface.co/datasets/wwqcleverghost/eval-v4-react_h32_k8_s4_takeover/tree/4ce05238da5ef87903d556a2e878d6372066f5b8",
+  "recording_set": "set1",
+  "episode_index_base": 0,
+  "frame_index": "episode-relative, head camera",
+  "scope": "Object transfer and controlled placement. Arm return is a separate task requirement.",
+  "rule": "Count an observed delivery when the roll is visibly transferred, placed under control and remains free of both grippers on the table for two clear frames at least 30 frames (one second) apart. A visible unrecovered miss is a miss. Insufficient visibility or time is unresolved.",
+  "provenance": "Text export of existing project review records. The same AI reviewer made both judgements and had seen these episodes previously. The last-frame readings used neutral identifiers. The frames listed are references from the sequence review.",
+  "source_material_sha256": {
+    "delivery_and_control.html": "410a2d7e357942186dc23606a89d9f05d0c3cf9257c9bc5af9bfcecb62bb18d4",
+    "acceptance_rule_comparison.html": "7f785da3aade42ef926f2c79c8bc3e51007e9f73a4e5e9800a1eabae8b3ac24f",
+    "delivery_review_rule.txt": "3590ef95e94e6a04b5bf0a1a8a27ac5d5c744cc844a2f0483bdd6483fcb353bd"
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Visible miss",
+      "observation": "The receiving gripper opened. The roll fell, rolled to the front-left edge and stayed there without recovery.",
+      "sequence_review_frames": [
+        525,
+        630,
+        736,
+        744,
+        815,
+        949
+      ]
+    },
+    {
+      "episode": 1,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Unresolved",
+      "observation": "The roll wobbled after release. The recording ended within one second of release, and the height of release is unclear.",
+      "sequence_review_frames": [
+        525,
+        675,
+        734,
+        746,
+        752,
+        761
+      ]
+    },
+    {
+      "episode": 2,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Unresolved",
+      "observation": "The receiving gripper released the roll near the end. Fewer than 30 frames remained to confirm stability. The source marks this episode as an autonomous completion.",
+      "sequence_review_frames": [
+        210,
+        300,
+        332,
+        340,
+        345,
+        359
+      ]
+    },
+    {
+      "episode": 3,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Unresolved",
+      "delivery_sequence": "Unresolved",
+      "observation": "The roll tipped as it left the receiving gripper. The gripper partly hid the release, and fewer than 30 frames remained after clear separation.",
+      "sequence_review_frames": [
+        345,
+        480,
+        503,
+        511,
+        521,
+        535
+      ]
+    },
+    {
+      "episode": 4,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Unresolved",
+      "delivery_sequence": "Unresolved",
+      "observation": "The roll ended flat after the transfer. Its angle changed quickly during release, and the camera views leave the height of release unclear.",
+      "sequence_review_frames": [
+        900,
+        975,
+        987,
+        993,
+        1100,
+        1145
+      ]
+    },
+    {
+      "episode": 5,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Observed delivery",
+      "observation": "The right gripper received the roll, lowered it flat, then withdrew. The roll remained in place through the final frame.",
+      "sequence_review_frames": [
+        390,
+        570,
+        875,
+        901,
+        930,
+        1202
+      ]
+    },
+    {
+      "episode": 6,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Visible miss",
+      "observation": "The receiving gripper released the roll above the table. It fell and tipped on contact. The recording ends without a new placement.",
+      "sequence_review_frames": [
+        435,
+        510,
+        530,
+        538,
+        545,
+        551
+      ]
+    },
+    {
+      "episode": 7,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Observed delivery",
+      "observation": "The right gripper carried the roll after the left gripper released it. The roll lay flat as the right gripper withdrew and stayed in place.",
+      "sequence_review_frames": [
+        510,
+        585,
+        930,
+        942,
+        980,
+        1064
+      ]
+    },
+    {
+      "episode": 8,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Visible miss",
+      "observation": "After transfer, the left gripper opened above the table. The roll fell and tipped before coming to rest. Earlier footage also shows a person moving the roll by hand.",
+      "sequence_review_frames": [
+        780,
+        870,
+        891,
+        896,
+        903,
+        927
+      ]
+    },
+    {
+      "episode": 9,
+      "opening_frame_on_table": "Yes",
+      "last_frame_on_table": "Yes",
+      "delivery_sequence": "Observed delivery",
+      "observation": "The receiving gripper lowered the roll onto its edge. It stayed upright in the same spot after the gripper moved away, through the final frame.",
+      "sequence_review_frames": [
+        255,
+        375,
+        429,
+        439,
+        462,
+        501
+      ]
+    }
+  ]
+}

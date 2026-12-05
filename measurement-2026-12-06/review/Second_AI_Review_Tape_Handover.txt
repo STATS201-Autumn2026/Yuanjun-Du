@@ -1,0 +1,30 @@
+Tape handover, recording set 1 — second AI review of delivery judgments
+Reviewer: Anthropic Claude (AI), 4 December 2026. Not a human review. Not blind: the reviewer had seen the earlier labels (OpenAI Codex) before viewing the frames.
+
+Source: wwqcleverghost/eval-v4-react_h32_k8_s4_takeover, rev. 4ce05238da5ef87903d556a2e878d6372066f5b8
+File: set1/dataset/videos/observation.images.head(RGDB)/chunk-000/file-000.mp4
+SHA-256 005885e835ddec88ec683c7ed9d6e4b757341ffb9eda37a629cc9d1193efcc34 (matches the report's photo notice)
+Episode boundaries: meta/episodes/chunk-000/file-000.parquet. Frames are episode-relative, 30 frames/s.
+Rule applied: the project's delivery rule (visible transfer, controlled placement, two clear frames at least 30 frames apart with the roll free of both grippers; a drop without recovery is a miss; obscured or too-short endings are unresolved).
+Method: frames sampled once per second over the final 18 s of each episode, then every 3–5 frames around each release.
+
+Ep  Earlier label   Second review   Frames inspected and reason
+0   Visible miss    Agree           710–770: roll leaves the receiving gripper ~740, rolls to the front-left edge by 770 and stays there to 949.
+1   Unresolved      Agree           732–761: roll lands near the gripper and is still moving when the clip ends (<1 s after release).
+2   Unresolved      Agree           330–359: roll still in the left gripper at 330; clip ends at 359, too soon to confirm stability.
+3   Unresolved      Agree           480–535: roll tips while leaving the gripper; gripper hides it in the last frame.
+4   Unresolved      Agree           966–1058 (every 4 frames): roll in gripper at 986, flat on the table at 994; the camera does not show whether it was lowered or dropped.
+5   Delivery        Agree           873–1202: roll lowered by the gripper, flat by 903, gripper withdraws, roll unmoved through 1202.
+6   Visible miss    Agree           516–551 (every 3 frames): roll held above the table at 528–531, falls and tips at 534–540.
+7   Delivery        Agree           540–625: transfer between grippers; 930–985: roll set flat at 940, gripper withdraws, roll unmoved through 1064.
+8   Visible miss    Agree (borderline)  870–927 (every 3 frames): roll held above the table with a visible gap and shadow at 891–894, lands at 897. Small drop height.
+9   Delivery        Agree           405–475: gripper sets the roll on its edge at ~435, withdraws by 450; roll stays upright through 501.
+
+Delivery judgments: 10 of 10 agree (3 delivered, 3 visible misses, 4 unresolved).
+
+Last-frame reading (separate question: does the final frame show the roll on the table?)
+Earlier reading: 8 Yes, 2 unclear (episodes 3 and 4).
+Second review: episode 3 unclear (roll hidden behind the gripper plate); episode 4 Yes (roll flat on the table, a gripper touching its left edge). Second-review count: 9 of 10.
+The poster keeps the pre-registered count of 8 and states this difference under Limitations.
+
+Status: independent human scoring with earlier labels hidden is still required before calling these judgments human-verified.

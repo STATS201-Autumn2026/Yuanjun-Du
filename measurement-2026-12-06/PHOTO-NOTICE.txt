@@ -1,0 +1,13 @@
+Source of Figure 3 photographs
+wwqcleverghost. v4-react_h32_k8_s4_takeover, recording set 1. Recorded October 20, 2026. Dataset card specifies Apache License, Version 2.0.
+https://huggingface.co/datasets/wwqcleverghost/eval-v4-react_h32_k8_s4_takeover/tree/4ce05238da5ef87903d556a2e878d6372066f5b8
+Original file: set1/dataset/videos/observation.images.head(RGDB)/chunk-000/file-000.mp4
+SHA-256: 005885e835ddec88ec683c7ed9d6e4b757341ffb9eda37a629cc9d1193efcc34
+
+Changes in this report: six frames extracted from the original head-camera stream, cropped vertically using the same bounds, arranged by episode, with arrows pointing to the roll and frame labels below the images. Episode 0: frames 736, 744 and 949. Episode 5: frames 875, 901 and 1202. Frame indices start at zero within each episode. At 30 frames per second, the first frame of episode 0 is absolute frame 0 and the first frame of episode 5 is absolute frame 3754.
+
+Original video attribution belongs to the dataset contributor. The interpretation of the selected recordings is the course project's. The accompanying LICENSE-2.0.txt contains the full license.
+
+Poster: four of these crops carry arrows; the classroom exercise shows four crops without arrows. No other artist or video footage was introduced.
+
+December 6 release: the A0 poster shows four of these frames (episode 0: 744 and 949; episode 5: 901 and 1202), re-cropped around the roll to a 2.4:1 frame with arrows added. The review/frames folder holds contact sheets of frames sampled from the same Apache 2.0 head-camera video for the second review of delivery judgments.

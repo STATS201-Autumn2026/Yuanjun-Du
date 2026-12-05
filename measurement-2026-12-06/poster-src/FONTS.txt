@@ -1,0 +1,4 @@
+The poster uses Nunito (SIL Open Font License), the font of the STATS 201 A0 master.
+Download Nunito[wght].ttf and Nunito-Italic[wght].ttf from https://github.com/google/fonts/tree/main/ofl/nunito,
+save them here as Nunito.ttf and Nunito-Italic.ttf, then run build_poster.py.
+logo.png is the Duke Kunshan University logo supplied in the STATS 201 poster master.

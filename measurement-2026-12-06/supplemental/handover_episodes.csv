@@ -1,0 +1,11 @@
+recording_set,episode,delivery_judgment,source_autonomous_completion,takeover_spans,takeover_frames,fps,logged_takeover_seconds,paid_rework_minutes,paid_rework_status
+set1,0,Visible miss,0,1,266,30,8.866666666666667,,Unknown
+set1,1,Unresolved,0,1,204,30,6.8,,Unknown
+set1,2,Unresolved,1,0,0,30,0.0,,Unknown
+set1,3,Unresolved,0,1,145,30,4.833333333333333,,Unknown
+set1,4,Unresolved,0,1,180,30,6.0,,Unknown
+set1,5,Observed delivery,0,2,265,30,8.833333333333334,,Unknown
+set1,6,Visible miss,0,1,192,30,6.4,,Unknown
+set1,7,Observed delivery,0,3,397,30,13.233333333333333,,Unknown
+set1,8,Visible miss,0,1,186,30,6.2,,Unknown
+set1,9,Observed delivery,1,0,0,30,0.0,,Unknown
