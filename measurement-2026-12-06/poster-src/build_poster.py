@@ -112,7 +112,7 @@ TN = {"write S with pen": "Write S with pen", "pen into glass": "Put pen in glas
 def taskbars():
     rows = sorted(tasks.items(), key=lambda kv: (-kv[1][2], -(kv[1][2] - kv[1][1]), TN[kv[0]]))
     assert all(v[2] > v[1] for _, v in rows) and sum(v[2] - v[1] for _, v in rows) == 34
-    W, rh, L = 534, 8.1, 178
+    W, rh, L = 534, 8.7, 178
     u = (W - L - 72) / 6
     H = rh * len(rows) + 24
     o = [f'<svg viewBox="0 0 {W} {H}" class="chart">']
@@ -131,7 +131,7 @@ def taskbars():
 
 # ---------------- HARMONIC scatter ----------------
 def scatter():
-    W, H, L, R, T, B = 380, 116, 38, 6, 6, 28
+    W, H, L, R, T, B = 380, 106, 38, 6, 6, 28
     xmin, xmax, ymin, ymax = -30, 25, -130, 100
     X = lambda v: L + (W - L - R) * (v - xmin) / (xmax - xmin)
     Y = lambda v: T + (H - T - B) * (ymax - v) / (ymax - ymin)
